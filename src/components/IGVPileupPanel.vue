@@ -251,7 +251,7 @@ export default {
               "T": "#f60909",
               "*": "#858585"
           },
-          samples: [self.loadInfo.sampleName],
+          samples: [self.loadInfo.vcfSampleName ? self.loadInfo.vcfSampleName : self.loadInfo.sampleName],
           height: 30,
           url: self.loadInfo.vcfURL.replaceAll("api/i", "api/v1"),
           indexURL: tbiURL

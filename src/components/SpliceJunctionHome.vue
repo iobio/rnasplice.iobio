@@ -552,7 +552,7 @@ import { reject } from 'async'
         let regions = [];
         regions.push({'name': chr, 'start': self.selectedGene.start, 'end': self.selectedGene.end})
         let isMultiSample = true;
-        let samplesToRetrieve = [{'vcfSampleName': self.loadInfo.vcfSampleName,
+        let samplesToRetrieve = [{'vcfSampleName': self.loadInfo.vcfSampleName ? self.loadInfo.vcfSampleName : self.loadInfo.sampleName,
                                   'sampleName': self.loadInfo.sampleName}]
 
         self.vcf.promiseGetVariants(chr, self.selectedGene, self.selectedTranscript, regions, isMultiSample, samplesToRetrieve)
