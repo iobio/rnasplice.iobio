@@ -133,26 +133,29 @@ export default class EndpointCmd {
     return new Promise(function(resolve, reject) {
 
       const refNames        = self.getHumanRefNames(refName).split(" ");
+      if (refNames.indexOf(refName) < 0) {
+        refNames.push(refName);
+      }
       const genomeBuildName = self.genomeBuildHelper.getCurrentBuildName();
       const refFastaFile    = self.genomeBuildHelper.getFastaPath(refName);
-      
-      const cmd = self.api.streamCommand('annotateVariantsV2', {
+
+      // annotateVariantsV3 annotates with the vcfanno toml files from the calypso
+      // reannotation pipeline (gnomAD v4, AlphaMissense, CADD, ...). VEP output (CSQ)
+      // is unchanged from V2. isRefSeq, vepAF, sfariMode and gnomadMergeAnnots are
+      // not V3 parameters.
+      const cmd = self.api.streamCommand('annotateVariantsV3', {
           vcfUrl: vcfUrl,
           tbiUrl: indexUrl,
           refNames,
           regions,
-          vcfSampleNames: vcfSampleNames.split(','),
+          vcfSampleNames: vcfSampleNames ? vcfSampleNames.split(',') : [],
           refFastaFile,
           genomeBuildName,
-          isRefSeq: getDetailedAnnots, // isRefSeq
-          hgvsNotation: getDetailedAnnots, // hgvsNotation
-          getRsId: getDetailedAnnots, // getRsId
-          vepAF: false, // vepAF
-          sfariMode: false, // sfariMode
+          hgvsNotation: getDetailedAnnots,
+          getRsId: getDetailedAnnots,
           vepREVELFile: self.getRevelUrl(self.genomeBuildHelper.getCurrentBuildName()),
-          gnomadMergeAnnots: true, // gnomadMergeAnnots
-          decompose: true, // decompose
-          bypassAnnotate: false // bypassAnnotate
+          decompose: true,
+          bypassAnnotate: false
       });
 
       let buffer = "";
