@@ -6,6 +6,7 @@
 
 <script>
 
+// igv 3.x ships as an ES module (dist/igv.esm.js is both 'main' and 'module')
 import igv from 'igv'
 
 export default {
@@ -67,10 +68,11 @@ export default {
       }
     },
     onRefreshTracks: function() {
-      let self = this;
       if (this.browser) {
+        // igv 3: Browser.doSearch() is gone; search() takes a locus string or an
+        // array of loci, and currentLoci() returns a string or an array.
         let locus = this.browser.currentLoci()
-        this.browser.doSearch(locus)
+        this.browser.search(locus)
       }
     },
     zoomOut: function() {
@@ -90,13 +92,9 @@ export default {
       }
     },
     removeTrackByName: function(trackName) {
-      let self = this;
-      for (var i = 0, l = self.browser.trackViews.length; i < l; i++) {
-        var trackView = self.browser.trackViews[i];
-        if (trackView.track.name === trackName) {
-          self.browser.removeTrack(trackView.track);
-          return;
-        }
+      // igv 3 has a public removeTrackByName(); trackViews is internal
+      if (this.browser) {
+        this.browser.removeTrackByName(trackName);
       }
     }
   },
